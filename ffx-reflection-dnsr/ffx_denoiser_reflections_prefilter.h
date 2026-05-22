@@ -45,12 +45,12 @@ FFX_DNSR_Reflections_NeighborhoodSample FFX_DNSR_Reflections_LoadFromGroupShared
     uint2       packed_normal_variance   = uint2(g_ffx_dnsr_shared_2[idx.y][idx.x], g_ffx_dnsr_shared_3[idx.y][idx.x]);
     min16float4 unpacked_normal_variance = FFX_DNSR_Reflections_UnpackFloat16_4(packed_normal_variance);
 
-    FFX_DNSR_Reflections_NeighborhoodSample sample;
-    sample.radiance = unpacked_radiance.xyz;
-    sample.normal   = unpacked_normal_variance.xyz;
-    sample.variance = unpacked_normal_variance.w;
-    sample.depth    = g_ffx_dnsr_shared_depth[idx.y][idx.x];
-    return sample;
+    FFX_DNSR_Reflections_NeighborhoodSample neighborSample;
+    neighborSample.radiance = unpacked_radiance.xyz;
+    neighborSample.normal   = unpacked_normal_variance.xyz;
+    neighborSample.variance = unpacked_normal_variance.w;
+    neighborSample.depth    = g_ffx_dnsr_shared_depth[idx.y][idx.x];
+    return neighborSample;
 }
 
 void FFX_DNSR_Reflections_StoreInGroupSharedMemory(int2 group_thread_id, min16float3 radiance, min16float variance, min16float3 normal, float depth) {
@@ -159,3 +159,4 @@ void FFX_DNSR_Reflections_Prefilter(int2 dispatch_thread_id, int2 group_thread_i
 }
 
 #endif // FFX_DNSR_REFLECTIONS_PREFILTER
+
