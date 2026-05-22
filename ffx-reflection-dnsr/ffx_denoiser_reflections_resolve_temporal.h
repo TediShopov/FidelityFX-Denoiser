@@ -37,9 +37,9 @@ FFX_DNSR_Reflections_NeighborhoodSample FFX_DNSR_Reflections_LoadFromGroupShared
     uint2       packed_radiance   = uint2(g_ffx_dnsr_shared_0[idx.y][idx.x], g_ffx_dnsr_shared_1[idx.y][idx.x]);
     min16float3 unpacked_radiance = FFX_DNSR_Reflections_UnpackFloat16_4(packed_radiance).xyz;
 
-    FFX_DNSR_Reflections_NeighborhoodSample sample;
-    sample.radiance = unpacked_radiance;
-    return sample;
+    FFX_DNSR_Reflections_NeighborhoodSample neighborSample;
+    neighborSample.radiance = unpacked_radiance;
+    return neighborSample;
 }
 
 struct FFX_DNSR_Reflections_Moments {
@@ -144,3 +144,4 @@ void FFX_DNSR_Reflections_ResolveTemporal(int2 dispatch_thread_id, int2 group_th
 }
 
 #endif // FFX_DNSR_REFLECTIONS_RESOLVE_TEMPORAL
+
