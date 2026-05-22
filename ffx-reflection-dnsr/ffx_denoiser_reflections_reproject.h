@@ -37,9 +37,9 @@ FFX_DNSR_Reflections_NeighborhoodSample FFX_DNSR_Reflections_LoadFromGroupShared
     uint2       packed_radiance          = uint2(g_ffx_dnsr_shared_0[idx.y][idx.x], g_ffx_dnsr_shared_1[idx.y][idx.x]);
     min16float4 unpacked_radiance        = FFX_DNSR_Reflections_UnpackFloat16_4(packed_radiance);
 
-    FFX_DNSR_Reflections_NeighborhoodSample sample;
-    sample.radiance = unpacked_radiance.xyz;
-    return sample;
+    FFX_DNSR_Reflections_NeighborhoodSample neighborSample;
+    neighborSample.radiance = unpacked_radiance.xyz;
+    return neighborSample;
 }
 
 void FFX_DNSR_Reflections_StoreInGroupSharedMemory(int2 group_thread_id, min16float3 radiance) {
@@ -162,6 +162,7 @@ void FFX_DNSR_Reflections_PickReprojection(int2            dispatch_thread_id,  
     min16float3 normal = FFX_DNSR_Reflections_LoadWorldSpaceNormal(dispatch_thread_id);
     min16float3 history_normal;
     float       history_linear_depth;
+    reprojection_uv = float2(0,0);
 
     {
         const float2      motion_vector             = FFX_DNSR_Reflections_LoadMotionVector(dispatch_thread_id);
@@ -292,9 +293,9 @@ void FFX_DNSR_Reflections_Reproject(int2 dispatch_thread_id, int2 group_thread_i
     const min16float ray_length  = FFX_DNSR_Reflections_LoadRayLength(dispatch_thread_id);
 
     if (FFX_DNSR_Reflections_IsGlossyReflection(roughness)) {
-        min16float  disocclusion_factor;
-        float2      reprojection_uv;
-        min16float3 reprojection;
+        min16float  disocclusion_factor = 0;
+        float2      reprojection_uv = 0;
+        min16float3 reprojection = 0;
         FFX_DNSR_Reflections_PickReprojection(/*in*/ dispatch_thread_id,
                                               /* in */ group_thread_id,
                                               /* in */ screen_size,
